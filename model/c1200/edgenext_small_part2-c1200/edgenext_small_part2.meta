@@ -1,0 +1,85 @@
+{
+  "name": "edgenext_small_part2",
+  "comp_version": "8.3.1-de1720ad",
+  "device": "C1200",
+  "meta_fmt_ver": 0.5,
+  "net_fw_commitid": "288cecf4",
+  "model_uid": 565230764,
+  "has_edp_gemm": "Y",
+  "dsp_op": "Y",
+  "net_batch_size": 1,
+  "in_tensors": {
+    "num": 1,
+    "tensor_0": {
+      "name": "ddr_rf__net_stages_stages_2_blocks_blocks_4_Add_output_0_ts",
+      "tensor_name": "/net/stages/stages.2/blocks/blocks.4/Add_output_0",
+      "merged_from_children": false,
+      "children_tensors": [],
+      "children_tensor_ch_nums": [],
+      "dequant_scale_num": 1,
+      "dequant_scale": [
+        0.0625
+      ],
+      "ctype": "DEFAULT",
+      "dorder": "DWH",
+      "dim_len": 4,
+      "dtype": "INT8",
+      "Dim": {
+        "size": [
+          160,
+          16,
+          16,
+          1
+        ],
+        "pitch": [
+          160,
+          16,
+          16,
+          1
+        ]
+      }
+    }
+  },
+  "out_tensors": {
+    "num": 1,
+    "tensor_0": {
+      "name": "rf_202_GEMM_004_ts",
+      "tensor_name": "logits",
+      "merged_from_children": false,
+      "children_tensors": [],
+      "children_tensor_ch_nums": [],
+      "dequant_scale_num": 1,
+      "dequant_scale": [
+        0.00048828125
+      ],
+      "ctype": "DEFAULT",
+      "dorder": "WHD",
+      "dim_len": 2,
+      "dtype": "INT16",
+      "Dim": {
+        "size": [
+          1000,
+          1,
+          1,
+          1
+        ],
+        "pitch": [
+          1008,
+          1,
+          1,
+          1
+        ]
+      }
+    }
+  },
+  "activation": {
+    "size": 16465920
+  },
+  "weight": {
+    "size": 13211264
+  },
+  "task_num": 162,
+  "dag": {
+    "size": 19520
+  }
+}

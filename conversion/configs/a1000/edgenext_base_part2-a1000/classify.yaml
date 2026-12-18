@@ -1,0 +1,29 @@
+# BSTNNX 8.3.1 compile config for model/a1000/edgenext_base_part2-a1000/
+# Run from conversion/:  bstnnx_run --config configs/a1000/edgenext_base_part2-a1000/classify.yaml
+model_path: ./assets/edgenext_base_part2/edgenext_base_part2.onnx
+model_name: edgenext_base_part2
+result_dir: ./work/model/CLS_A1000/edgenext_base-a1000/output_sp2_part2
+device_engine: A1000B0
+license_free: true
+logging_level: INFO
+save_output_level: 1
+Quant:
+  inputs:
+  - name: /net/stages/stages.2/blocks/blocks.4/Add_output_0
+    data_reader_method: npy_folder_data_reader
+    input_data_set_path: ./work/model/CLS_A1000/edgenext_base-a1000/calib_sp2_part2
+    non_image_input: true
+  size_limit: 50
+  accuracy_level: 3
+  calibration_method: percentile_0.999
+  quantization_method: weight_perchannel
+  data_type:
+    op_type:
+      Gelu:
+        output: [int16]
+Backend:
+  net_batch_size: 1
+  partition:
+    partition_method: partition_greedy
+  emulation:
+    profiling_mode: 2
