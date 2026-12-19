@@ -2,9 +2,9 @@
 
 # EdgeNeXt
 
-适用平台为 NX-3（Kalos 开发板，A1000 芯片）和 NX-5（Aura 开发板，C1200 芯片）。
+适用平台为 **NX-3000-D008-M** 和 **NX-5000-D016-M**。
 
-EdgeNeXt ImageNet-1k 图像分类（xx_small / x_small / small / base）。模型由 BSTNNX 8.3.1 为黑芝麻 NX-3（A1000）与 NX-5（C1200）编译；本仓库提供编译后的模型包、Python 与 C++ 示例、转换配置和测试报告。
+EdgeNeXt ImageNet-1k 图像分类（xx_small / x_small / small / base）。模型由 BSTNNX 8.3.1 为这两个平台编译。本仓库提供编译后的模型包、Python 与 C++ 示例、转换配置和测试报告。
 
 ## 概述
 
@@ -27,7 +27,7 @@ EdgeNeXt ImageNet-1k 图像分类（xx_small / x_small / small / base）。模�
 
 ## 支持的模型
 
-| 模型 | 任务 | 输入 | 段数 | NX-3（A1000）折算 FPS | NX-5（C1200）折算 FPS |
+| 模型 | 任务 | 输入 | 段数 | NX-3000-D008-M (FPS) | NX-5000-D016-M (FPS) |
 |-|-|-|-:|-:|-:|
 | `edgenext_base` | 图像分类 | 1x3x256x256 | 2 | 13.48 ([1](benchmarks/a1000/edgenext_base_part1-a1000/classify.md) + [2](benchmarks/a1000/edgenext_base_part2-a1000/classify.md)) | 19.54 ([1](benchmarks/c1200/edgenext_base_part1-c1200/classify.md) + [2](benchmarks/c1200/edgenext_base_part2-c1200/classify.md)) |
 | `edgenext_small` | 图像分类 | 1x3x256x256 | 2 | 20.98 ([1](benchmarks/a1000/edgenext_small_part1-a1000/classify.md) + [2](benchmarks/a1000/edgenext_small_part2-a1000/classify.md)) | 30.17 ([1](benchmarks/c1200/edgenext_small_part1-c1200/classify.md) + [2](benchmarks/c1200/edgenext_small_part2-c1200/classify.md)) |
@@ -38,27 +38,27 @@ EdgeNeXt ImageNet-1k 图像分类（xx_small / x_small / small / base）。模�
 
 ## 精度
 
-| 模型 | 评测集 | 指标 | FP32（ONNX Runtime） | NX-3（A1000）INT8 | NX-5（C1200）INT8 |
+| 模型 | 评测集 | 指标 | FP32（ONNX Runtime） | NX-3000-D008-M (INT8) | NX-5000-D016-M (INT8) |
 |-|-|-|-:|-:|-:|
 | `edgenext_base` | ImageNet-1k val（100 张） | Top-1 / Top-5 (%) | 77.0 / 95.0 | 72.0 / 94.0 | 70.0 / 94.0 |
 | `edgenext_small` | ImageNet-1k val（100 张） | Top-1 / Top-5 (%) | 75.0 / 92.0 | 76.0 / 92.0 | 76.0 / 92.0 |
 | `edgenext_x_small` | ImageNet-1k val（100 张） | Top-1 / Top-5 (%) | 74.0 / 91.0 | 72.0 / 90.0 | 64.0 / 90.0 |
 | `edgenext_xx_small` | ImageNet-1k val（100 张） | Top-1 / Top-5 (%) | 62.0 / 86.0 | 60.0 / 80.0 | 60.0 / 81.0 |
 
-`edgenext_base` 的 Kalos 和 FP32 结果使用同一批 100 张图像，短边缩放至 292 像素后中心裁剪至 256 × 256。Aura 数据沿用此前的评测结果。子集精度不能直接与 ImageNet 全量验证集精度比较。详见[评测方法与图像清单](./evaluator/README_cn.md)。
+`edgenext_base` 的 NX-3000-D008-M 和 FP32 结果使用同一批 100 张图像，短边缩放至 292 像素后中心裁剪至 256 × 256。NX-5000-D016-M 数据沿用此前的评测结果。子集精度不能直接与 ImageNet 全量验证集精度比较。详见[评测方法与图像清单](./evaluator/README_cn.md)。
 
 ## 模型包
 
-| 芯片 | 模型 | 包目录（按执行顺序） | 大小 | 编译配置 | 测试报告 |
+| 平台 | 模型 | 包目录（按执行顺序） | 大小 | 编译配置 | 测试报告 |
 |-|-|-|-:|-|-|
-| A1000 | `edgenext_base` | `edgenext_base_part1-a1000` → `edgenext_base_part2-a1000` | 67.9 MiB | [1](conversion/configs/a1000/edgenext_base_part1-a1000/classify.yaml) [2](conversion/configs/a1000/edgenext_base_part2-a1000/classify.yaml) | [1](benchmarks/a1000/edgenext_base_part1-a1000/classify.md) [2](benchmarks/a1000/edgenext_base_part2-a1000/classify.md) |
-| C1200 | `edgenext_base` | `edgenext_base_part1-c1200` → `edgenext_base_part2-c1200` | 78.3 MiB | [1](conversion/configs/c1200/edgenext_base_part1-c1200/classify.yaml) [2](conversion/configs/c1200/edgenext_base_part2-c1200/classify.yaml) | [1](benchmarks/c1200/edgenext_base_part1-c1200/classify.md) [2](benchmarks/c1200/edgenext_base_part2-c1200/classify.md) |
-| A1000 | `edgenext_small` | `edgenext_small_part1-a1000` → `edgenext_small_part2-a1000` | 32.5 MiB | [1](conversion/configs/a1000/edgenext_small_part1-a1000/classify.yaml) [2](conversion/configs/a1000/edgenext_small_part2-a1000/classify.yaml) | [1](benchmarks/a1000/edgenext_small_part1-a1000/classify.md) [2](benchmarks/a1000/edgenext_small_part2-a1000/classify.md) |
-| C1200 | `edgenext_small` | `edgenext_small_part1-c1200` → `edgenext_small_part2-c1200` | 35.9 MiB | [1](conversion/configs/c1200/edgenext_small_part1-c1200/classify.yaml) [2](conversion/configs/c1200/edgenext_small_part2-c1200/classify.yaml) | [1](benchmarks/c1200/edgenext_small_part1-c1200/classify.md) [2](benchmarks/c1200/edgenext_small_part2-c1200/classify.md) |
-| A1000 | `edgenext_x_small` | `edgenext_x_small_part1-a1000` → `edgenext_x_small_part2-a1000` | 19.7 MiB | [1](conversion/configs/a1000/edgenext_x_small_part1-a1000/classify.yaml) [2](conversion/configs/a1000/edgenext_x_small_part2-a1000/classify.yaml) | [1](benchmarks/a1000/edgenext_x_small_part1-a1000/classify.md) [2](benchmarks/a1000/edgenext_x_small_part2-a1000/classify.md) |
-| C1200 | `edgenext_x_small` | `edgenext_x_small_part1-c1200` → `edgenext_x_small_part2-c1200` | 22.1 MiB | [1](conversion/configs/c1200/edgenext_x_small_part1-c1200/classify.yaml) [2](conversion/configs/c1200/edgenext_x_small_part2-c1200/classify.yaml) | [1](benchmarks/c1200/edgenext_x_small_part1-c1200/classify.md) [2](benchmarks/c1200/edgenext_x_small_part2-c1200/classify.md) |
-| A1000 | `edgenext_xx_small` | `edgenext_xx_small-a1000` | 12.6 MiB | [1](conversion/configs/a1000/edgenext_xx_small-a1000/classify.yaml) | [1](benchmarks/a1000/edgenext_xx_small-a1000/classify.md) |
-| C1200 | `edgenext_xx_small` | `edgenext_xx_small-c1200` | 15.6 MiB | [1](conversion/configs/c1200/edgenext_xx_small-c1200/classify.yaml) | [1](benchmarks/c1200/edgenext_xx_small-c1200/classify.md) |
+| NX-3000-D008-M | `edgenext_base` | `edgenext_base_part1-a1000` → `edgenext_base_part2-a1000` | 67.9 MiB | [1](conversion/configs/a1000/edgenext_base_part1-a1000/classify.yaml) [2](conversion/configs/a1000/edgenext_base_part2-a1000/classify.yaml) | [1](benchmarks/a1000/edgenext_base_part1-a1000/classify.md) [2](benchmarks/a1000/edgenext_base_part2-a1000/classify.md) |
+| NX-5000-D016-M | `edgenext_base` | `edgenext_base_part1-c1200` → `edgenext_base_part2-c1200` | 78.3 MiB | [1](conversion/configs/c1200/edgenext_base_part1-c1200/classify.yaml) [2](conversion/configs/c1200/edgenext_base_part2-c1200/classify.yaml) | [1](benchmarks/c1200/edgenext_base_part1-c1200/classify.md) [2](benchmarks/c1200/edgenext_base_part2-c1200/classify.md) |
+| NX-3000-D008-M | `edgenext_small` | `edgenext_small_part1-a1000` → `edgenext_small_part2-a1000` | 32.5 MiB | [1](conversion/configs/a1000/edgenext_small_part1-a1000/classify.yaml) [2](conversion/configs/a1000/edgenext_small_part2-a1000/classify.yaml) | [1](benchmarks/a1000/edgenext_small_part1-a1000/classify.md) [2](benchmarks/a1000/edgenext_small_part2-a1000/classify.md) |
+| NX-5000-D016-M | `edgenext_small` | `edgenext_small_part1-c1200` → `edgenext_small_part2-c1200` | 35.9 MiB | [1](conversion/configs/c1200/edgenext_small_part1-c1200/classify.yaml) [2](conversion/configs/c1200/edgenext_small_part2-c1200/classify.yaml) | [1](benchmarks/c1200/edgenext_small_part1-c1200/classify.md) [2](benchmarks/c1200/edgenext_small_part2-c1200/classify.md) |
+| NX-3000-D008-M | `edgenext_x_small` | `edgenext_x_small_part1-a1000` → `edgenext_x_small_part2-a1000` | 19.7 MiB | [1](conversion/configs/a1000/edgenext_x_small_part1-a1000/classify.yaml) [2](conversion/configs/a1000/edgenext_x_small_part2-a1000/classify.yaml) | [1](benchmarks/a1000/edgenext_x_small_part1-a1000/classify.md) [2](benchmarks/a1000/edgenext_x_small_part2-a1000/classify.md) |
+| NX-5000-D016-M | `edgenext_x_small` | `edgenext_x_small_part1-c1200` → `edgenext_x_small_part2-c1200` | 22.1 MiB | [1](conversion/configs/c1200/edgenext_x_small_part1-c1200/classify.yaml) [2](conversion/configs/c1200/edgenext_x_small_part2-c1200/classify.yaml) | [1](benchmarks/c1200/edgenext_x_small_part1-c1200/classify.md) [2](benchmarks/c1200/edgenext_x_small_part2-c1200/classify.md) |
+| NX-3000-D008-M | `edgenext_xx_small` | `edgenext_xx_small-a1000` | 12.6 MiB | [1](conversion/configs/a1000/edgenext_xx_small-a1000/classify.yaml) | [1](benchmarks/a1000/edgenext_xx_small-a1000/classify.md) |
+| NX-5000-D016-M | `edgenext_xx_small` | `edgenext_xx_small-c1200` | 15.6 MiB | [1](conversion/configs/c1200/edgenext_xx_small-c1200/classify.yaml) | [1](benchmarks/c1200/edgenext_xx_small-c1200/classify.md) |
 
 模型包在本仓库 `model/<芯片>/<包目录>/` 下，克隆后可直接在板端使用。执行 `sh tools/verify.sh --chip <芯片> <模型>` 按 `manifest.yaml` 校验每个文件的 SHA256。
 
@@ -80,7 +80,7 @@ EdgeNeXt ImageNet-1k 图像分类（xx_small / x_small / small / base）。模�
 
 ## 快速开始
 
-Kalos（A1000）和 Aura（C1200）均支持上表中的四个型号。请在目标板上从仓库根目录执行以下命令。
+NX-3000-D008-M 和 NX-5000-D016-M 均支持上表中的四个型号。请在目标板上从仓库根目录执行以下命令。
 
 板端需要：libbsnnrt 0.13.0 与 PyBSNN，Python 3 及 numpy、opencv-python、PyYAML，分段测速需要支持 C++17 的 g++ 以及 libbsnnrt 和 libbsrpc 的开发文件。编译 C++ 示例还需要 CMake。
 
@@ -94,7 +94,7 @@ sh tools/install_pybsnn.sh "$PYBSNN_WHEEL"
 以下命令以 `edgenext_base` 为例。`chain` 按顺序执行两段并对中间结果重新量化。`benchmark.sh` 分别测量每段的 NPU 耗时，表中的折算 FPS 由两段耗时之和计算。
 
 ```bash
-CHIP=a1000  # Kalos: a1000, Aura: c1200
+CHIP=a1000  # NX-3000-D008-M: a1000, NX-5000-D016-M: c1200
 python3 tools/zoo.py list
 sh tools/verify.sh --chip "$CHIP" edgenext_base
 python3 tools/zoo.py chain edgenext_base --chip "$CHIP" --loops 3

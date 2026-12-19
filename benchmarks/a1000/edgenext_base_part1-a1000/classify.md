@@ -1,6 +1,6 @@
 # EdgeNeXt · `edgenext_base_part1-a1000`
 
-Image classification · NX-3 (A1000) · BSTNNX `8.3.1-de1720ad` · model `edgenext_base` · part 1 of 2 (`part1`)
+Image classification · NX-3000-D008-M · BSTNNX `8.3.1-de1720ad` · model `edgenext_base` · part 1 of 2 (`part1`)
 
 Parts in execution order: **`edgenext_base_part1-a1000`** → [`edgenext_base_part2-a1000`](../../../benchmarks/a1000/edgenext_base_part2-a1000/classify.md)
 
@@ -8,7 +8,7 @@ Parts in execution order: **`edgenext_base_part1-a1000`** → [`edgenext_base_pa
 
 | Item | Value |
 |---|---|
-| Board | Kalos · NX-3 (A1000) |
+| Board | NX-3000-D008-M |
 | System | BST OS `2.1.0_20261117-001338_371859`, kernel `5.10.59+2.0.0-rt52` |
 | Runtime | libbsnnrt `0.13.0`, bstnpu `0.1.5`, firmware `master-v8.0.0`, auto engine |
 | Tool | `tools/bench/bsnn_bench` (native C++17 build) |
@@ -27,7 +27,7 @@ Parts in execution order: **`edgenext_base_part1-a1000`** → [`edgenext_base_pa
 | Probe latency | 50.349 ms |
 | NPU memory | 115.5 MiB (weights 35.3 MiB, internal 79.9 MiB, I/O 0.3 MiB) |
 | Stability | 100 inferences in 5.04 s, 0 failures |
-| Deployment status | Supported on Kalos (A1000) as part of the two-stage `edgenext_base` model. |
+| Deployment status | Supported on NX-3000-D008-M as part of the two-stage `edgenext_base` model. |
 | `edgenext_base` (each package once) | **74.180 ms / 13.48 FPS** |
 | Model UID | `0x3233a6a2` |
 
